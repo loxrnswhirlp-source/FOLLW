@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBoost | Elite Social Authority</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.05), transparent),
+                              radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.05), transparent);
+            color: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 2.5rem;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            background: rgba(17, 24, 39, 0.6);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc 0%, #818cf8 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .premium-btn {
+            background: linear-gradient(135deg, #e879f9 0%, #818cf8 100%);
+            color: #fff;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(129, 140, 248, 0.4);
+            cursor: pointer;
+        }
+
+        .premium-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .platform-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            color: #cbd5e1;
+        }
+
+        .accent-ig { color: #f472b6; }
+        .accent-tt { color: #2dd4bf; }
+        .accent-yt { color: #fb7185; }
+
+        .section-divider {
+            background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.15), transparent);
+            height: 1px;
+            width: 100%;
+        }
+
+        /* Modal Styles */
+        #paymentModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal de Información -->
+    <div id="paymentModal">
+        <div class="modal-content">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-500 hover:text-white transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalIcon" class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-2xl"></div>
+            <h3 id="modalTitle" class="text-2xl font-bold mb-2 text-white">Configurar Entrega</h3>
+            <p id="modalSubtitle" class="text-slate-400 text-sm mb-8 italic"></p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label id="inputLabel" class="block text-[10px] uppercase tracking-widest font-bold text-slate-500 mb-2"></label>
+                    <input type="text" id="userInput" placeholder="..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <button onclick="processPayment()" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">
+                    Confirmar y Pagar
+                </button>
+                <p class="text-[9px] text-center text-slate-600 uppercase tracking-widest">Pago procesado de forma segura vía PayPal</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="flex items-center justify-between px-8 py-8 max-w-7xl mx-auto sticky top-0 z-50 bg-[#030712]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="text-xl font-extrabold tracking-widest flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-fuchsia-500 to-indigo-500 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i class="fas fa-crown text-white text-xs"></i>
+            </div>
+            <span class="uppercase tracking-[0.2em] font-bold">Social<span class="font-light opacity-60">Boost</span></span>
+        </div>
+        <div class="hidden md:flex gap-10 text-[11px] uppercase tracking-[0.3em] font-bold text-slate-400">
+            <a href="#instagram" class="hover:text-fuchsia-400 transition-colors">Instagram</a>
+            <a href="#tiktok" class="hover:text-teal-400 transition-colors">TikTok</a>
+            <a href="#youtube" class="hover:text-rose-400 transition-colors">YouTube</a>
+        </div>
+        <button class="text-[11px] uppercase tracking-widest bg-white/5 border border-white/10 px-6 py-2.5 rounded-2xl hover:bg-white hover:text-black transition duration-500 font-bold">
+            Portal VIP
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <header class="max-w-7xl mx-auto px-6 pt-24 pb-32 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full platform-badge text-[10px] font-bold mb-8 uppercase tracking-[0.2em]">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-500 animate-pulse"></span>
+            Excelencia en Crecimiento Digital
+        </div>
+        <h1 class="text-5xl md:text-8xl font-extrabold mb-8 leading-[1.1] tracking-tight">
+            Eleva tu <br><span class="gradient-text">Presencia Online</span>
+        </h1>
+        <p class="text-slate-400 text-lg md:text-xl max-w-3xl mx-auto mb-12 font-medium leading-relaxed">
+            Fusionamos estética y estrategia para perfiles de alto nivel. Crecimiento orgánico con un toque de distinción.
+        </p>
+    </header>
+
+    <!-- Instagram Section -->
+    <section id="instagram" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex flex-col items-center mb-16">
+            <span class="text-[10px] uppercase tracking-[0.4em] accent-ig mb-4 font-black">Estética & Clase</span>
+            <h2 class="text-4xl font-extrabold">Instagram <span class="text-fuchsia-400">Elite</span></h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Signature Pack</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$2.99</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">500 Seguidores Premium</p>
+                </div>
+                <div onclick="openPayModal('IG', 2.99, '500 Seguidores')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">Adquirir Ahora</div>
+            </div>
+            <div class="glass-card p-10 border-fuchsia-500/20 bg-fuchsia-500/[0.03] flex flex-col justify-between relative overflow-hidden ring-1 ring-white/5">
+                <div class="absolute top-0 right-0 bg-gradient-to-l from-fuchsia-500 to-indigo-500 px-6 py-2 text-[10px] uppercase tracking-widest font-bold text-white">Más Deseado</div>
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Authority Pack</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$8.50</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">2,500 Seguidores Premium</p>
+                </div>
+                <div onclick="openPayModal('IG', 8.50, '2,500 Seguidores')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">Adquirir Ahora</div>
+            </div>
+            <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Executive Pack</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$24.99</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">10,000 Seguidores Premium</p>
+                </div>
+                <div onclick="openPayModal('IG', 24.99, '10,000 Seguidores')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">Adquirir Ahora</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TikTok Section -->
+    <section id="tiktok" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="flex flex-col items-center mb-16">
+            <span class="text-[10px] uppercase tracking-[0.4em] accent-tt mb-4 font-black">Impacto Viral</span>
+            <h2 class="text-4xl font-extrabold">TikTok <span class="text-teal-400 font-bold">Global</span></h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Starter Impact</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$4.50</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">1,000 Audiencia Real</p>
+                </div>
+                <div onclick="openPayModal('TT', 4.50, '1,000 Fans')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">Adquirir Ahora</div>
+            </div>
+            <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Growth Master</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$18.00</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">5,000 Audiencia Real</p>
+                </div>
+                <div onclick="openPayModal('TT', 18.00, '5,000 Fans')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">Adquirir Ahora</div>
+            </div>
+            <div class="glass-card p-10 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Viral Dominance</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$59.00</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">20,000 Audiencia Real</p>
+                </div>
+                <div onclick="openPayModal('TT', 59.00, '20,000 Fans')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest">Adquirir Ahora</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Section -->
+    <section id="youtube" class="max-w-7xl mx-auto px-6 py-24 mb-24">
+        <div class="flex flex-col items-center mb-16">
+            <span class="text-[10px] uppercase tracking-[0.4em] accent-yt mb-4 font-black">Partner Pro</span>
+            <h2 class="text-4xl font-extrabold">YouTube <span class="text-rose-400 font-bold">Prestige</span></h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 flex flex-col justify-between border-rose-500/10">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Visionary Pack</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$9.99</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">500 Suscriptores Orgánicos</p>
+                </div>
+                <div onclick="openPayModal('YT', 9.99, '500 Suscriptores')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest" style="background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);">Adquirir Ahora</div>
+            </div>
+            <div class="glass-card p-10 flex flex-col justify-between border-rose-500/10">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Creator Influence</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$19.50</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">1,000 Suscriptores Orgánicos</p>
+                </div>
+                <div onclick="openPayModal('YT', 19.50, '1,000 Suscriptores')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest" style="background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);">Adquirir Ahora</div>
+            </div>
+            <div class="glass-card p-10 flex flex-col justify-between border-rose-500/10">
+                <div>
+                    <h3 class="text-xs uppercase tracking-[0.2em] mb-6 text-slate-400 font-bold">Legacy Channel</h3>
+                    <div class="text-5xl font-extrabold mb-2 tracking-tighter text-white">$89.00</div>
+                    <p class="text-slate-500 text-sm mb-8 font-medium">5,000 Suscriptores Orgánicos</p>
+                </div>
+                <div onclick="openPayModal('YT', 89.00, '5,000 Suscriptores')" class="premium-btn w-full py-5 rounded-2xl text-center uppercase text-[11px] tracking-widest" style="background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);">Adquirir Ahora</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Amigable -->
+    <footer class="max-w-7xl mx-auto px-10 py-20 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+            <div class="flex flex-col gap-4">
+                <div class="text-lg font-black tracking-[0.2em] uppercase text-white">SocialBoost</div>
+                <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Potenciando sueños desde 2024</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8 text-[10px] uppercase tracking-[0.2em] font-black text-slate-400">
+                <span class="flex items-center gap-2 text-indigo-400"><i class="fas fa-lock"></i> Pago Seguro</span>
+                <span class="flex items-center gap-2 text-fuchsia-400"><i class="fas fa-heart"></i> Soporte VIP</span>
+                <span class="flex items-center gap-2 text-teal-400"><i class="fas fa-bolt"></i> Entrega Flash</span>
+            </div>
+            <div class="flex gap-6 opacity-40">
+                <i class="fab fa-cc-visa text-2xl"></i>
+                <i class="fab fa-cc-mastercard text-2xl"></i>
+                <i class="fab fa-cc-paypal text-2xl"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentPrice = 0;
+
+        function openPayModal(platform, price, packName) {
+            const modal = document.getElementById('paymentModal');
+            const icon = document.getElementById('modalIcon');
+            const label = document.getElementById('inputLabel');
+            const input = document.getElementById('userInput');
+            const subtitle = document.getElementById('modalSubtitle');
+            
+            currentPrice = price;
+            modal.style.display = 'flex';
+            subtitle.innerText = `${packName} - $${price}`;
+            input.value = '';
+
+            if (platform === 'IG') {
+                icon.innerHTML = '<i class="fab fa-instagram"></i>';
+                icon.style.background = 'linear-gradient(135deg, #f472b6, #db2777)';
+                icon.style.color = 'white';
+                label.innerText = 'Tu @Usuario de Instagram';
+                input.placeholder = '@ejemplo';
+            } else if (platform === 'TT') {
+                icon.innerHTML = '<i class="fab fa-tiktok"></i>';
+                icon.style.background = 'linear-gradient(135deg, #2dd4bf, #0d9488)';
+                icon.style.color = 'white';
+                label.innerText = 'Tu @Usuario de TikTok';
+                input.placeholder = '@ejemplo';
+            } else if (platform === 'YT') {
+                icon.innerHTML = '<i class="fab fa-youtube"></i>';
+                icon.style.background = 'linear-gradient(135deg, #fb7185, #e11d48)';
+                icon.style.color = 'white';
+                label.innerText = 'Tu Correo de YouTube';
+                input.placeholder = 'ejemplo@correo.com';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function processPayment() {
+            const userData = document.getElementById('userInput').value;
+            if (!userData || userData.length < 3) {
+                alert('Por favor, ingresa los datos correctamente para la entrega.');
+                return;
+            }
+            // Redirigir a PayPal con el monto
+            window.open(`https://www.paypal.com/paypalme/loxrnsLoxr/${currentPrice}`, '_blank');
+            closeModal();
+        }
+
+        // Cerrar al hacer clic fuera del modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('paymentModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
